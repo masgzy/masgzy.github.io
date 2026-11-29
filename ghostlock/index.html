@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GhostLock Vivo · 最新 pre-release APK 下载</title>
+<meta name="description" content="GhostLock Vivo —— 面向 vivo / iQOO 设备的内核漏洞利用与临时 root 工具。下载最新 pre-release APK，支持直连与代理下载。">
+<meta name="theme-color" content="#0F172A">
+<meta property="og:title" content="GhostLock Vivo · 最新 pre-release APK 下载">
+<meta property="og:description" content="面向 vivo / iQOO 的临时 root 与 KernelSU 加载工具。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --color-primary:#1E3A5F;
+    --color-on-primary:#FFFFFF;
+    --color-accent:#22C55E;
+    --color-on-accent:#0F172A;
+    --color-bg:#0F172A;
+    --color-fg:#F8FAFC;
+    --color-card:#192134;
+    --color-muted-fg:#94A3B8;
+    --color-border:rgba(255,255,255,.08);
+    --color-warn-bg:rgba(220,38,38,.12);
+    --color-warn-fg:#FCA5A5;
+    --color-warn-border:rgba(220,38,38,.45);
+    --font-heading:'JetBrains Mono','Noto Sans SC',ui-monospace,monospace;
+    --font-body:'IBM Plex Sans','Noto Sans SC',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --space-1:.5rem; --space-2:1rem; --space-3:1.5rem; --space-4:2rem; --space-6:3rem; --space-8:4rem;
+    --radius:10px;
+    --ring:#F8FAFC;
+  }
+  @media (prefers-color-scheme: light){
+    :root{
+      --color-bg:#F8FAFC;
+      --color-fg:#0F172A;
+      --color-card:#FFFFFF;
+      --color-muted-fg:#475569;
+      --color-border:#CBD5E1;
+      --color-warn-bg:rgba(220,38,38,.08);
+      --color-warn-fg:#B91C1C;
+      --color-warn-border:rgba(220,38,38,.35);
+      --ring:#0F172A;
+    }
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--color-bg);color:var(--color-fg);
+    font-family:var(--font-body);font-size:16px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{width:100%;max-width:960px;margin:0 auto;padding:0 var(--space-3)}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--color-accent);color:var(--color-on-accent);padding:.75rem 1rem;z-index:20}
+  .skip:focus{left:.5rem;top:.5rem}
+
+  /* ---------- Header ---------- */
+  header{border-bottom:1px solid var(--color-border)}
+  .brand{display:flex;align-items:center;gap:.75rem;padding:1.25rem 0}
+  .mark{
+    width:38px;height:38px;flex:0 0 38px;border-radius:9px;
+    background:var(--color-primary);border:1px solid var(--color-border);
+    display:grid;place-items:center;color:var(--color-accent);
+  }
+  .mark svg{width:20px;height:20px;display:block}
+  .brand-name{font-family:var(--font-heading);font-weight:700;font-size:1.05rem;letter-spacing:-.01em;margin:0}
+  .brand-sub{margin:0;font-size:.78rem;color:var(--color-muted-fg)}
+  .tag{
+    margin-left:auto;display:inline-flex;align-items:center;gap:.4rem;
+    font-family:var(--font-heading);font-size:.72rem;letter-spacing:.04em;
+    text-transform:uppercase;color:var(--color-accent);
+    border:1px solid var(--color-border);border-radius:999px;padding:.3rem .7rem;
+    background:var(--color-card);
+  }
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--color-accent)}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:var(--space-6) 0 var(--space-4)}
+  .eyebrow{
+    font-family:var(--font-heading);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--color-muted-fg);margin:0 0 var(--space-2)
+  }
+  h1{
+    font-family:var(--font-heading);font-size:clamp(2rem,7vw,3.25rem);line-height:1.1;
+    letter-spacing:-.02em;margin:0 0 var(--space-2);font-weight:700;
+  }
+  .lede{margin:0;max-width:60ch;color:var(--color-muted-fg);font-size:1.02rem}
+
+  .cta{display:flex;flex-wrap:wrap;gap:.75rem;margin:var(--space-4) 0 var(--space-2)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+    min-height:52px;padding:.85rem 1.4rem;border-radius:var(--radius);
+    font-family:var(--font-heading);font-weight:700;font-size:.98rem;
+    text-decoration:none;cursor:pointer;border:1px solid transparent;
+    transition:transform .18s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+  .btn svg{width:19px;height:19px;flex:0 0 19px}
+  .btn:focus-visible,.icon-btn:focus-visible,a:focus-visible{outline:2px solid var(--ring);outline-offset:3px}
+  .btn-primary{background:var(--color-accent);color:var(--color-on-accent)}
+  .btn-primary:hover{background:#16A34A;transform:translateY(-1px)}
+  .btn-ghost{background:var(--color-card);color:var(--color-fg);border-color:var(--color-border)}
+  .btn-ghost:hover{border-color:var(--color-accent);color:var(--color-accent);transform:translateY(-1px)}
+  .btn:active{transform:translateY(0)}
+
+  .meta{
+    display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;align-items:center;
+    font-size:.85rem;color:var(--color-muted-fg);
+    font-family:var(--font-heading);
+  }
+  .meta b{color:var(--color-fg);font-weight:500}
+  .sep{width:3px;height:3px;border-radius:50%;background:var(--color-border)}
+
+  /* ---------- Notice ---------- */
+  .notice{
+    display:flex;gap:.85rem;align-items:flex-start;
+    background:var(--color-warn-bg);border:1px solid var(--color-warn-border);
+    border-radius:var(--radius);padding:1rem 1.1rem;margin:var(--space-4) 0;
+  }
+  .notice svg{width:20px;height:20px;flex:0 0 20px;color:var(--color-warn-fg);margin-top:2px}
+  .notice p{margin:0;font-size:.9rem;color:var(--color-warn-fg)}
+  .notice strong{color:inherit}
+
+  /* ---------- Cards ---------- */
+  section{padding:var(--space-5) 0}
+  h2{
+    font-family:var(--font-heading);font-size:1.05rem;font-weight:700;letter-spacing:-.01em;
+    margin:0 0 var(--space-3);padding-bottom:.7rem;border-bottom:1px solid var(--color-border);
+  }
+  .card{background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius);padding:var(--space-3)}
+
+  .rows{display:grid;gap:0}
+  .row{
+    display:flex;flex-wrap:wrap;gap:.25rem 1rem;justify-content:space-between;align-items:baseline;
+    padding:.8rem 0;border-bottom:1px dashed var(--color-border);
+  }
+  .row:last-child{border-bottom:0;padding-bottom:0}
+  .row:first-child{padding-top:0}
+  .row dt,.row .k{font-family:var(--font-heading);font-size:.8rem;color:var(--color-muted-fg);letter-spacing:.03em}
+  .row dd,.row .v{margin:0;font-size:.92rem;text-align:right;word-break:break-all}
+  .hash{font-family:var(--font-heading);font-size:.78rem;line-height:1.5;word-break:break-all}
+
+  .icon-btn{
+    display:inline-flex;align-items:center;gap:.35rem;
+    min-height:36px;min-width:36px;padding:.4rem .6rem;cursor:pointer;
+    background:transparent;color:var(--color-muted-fg);
+    border:1px solid var(--color-border);border-radius:8px;
+    font-family:var(--font-heading);font-size:.75rem;
+    transition:color .18s ease,border-color .18s ease,background-color .18s ease;
+  }
+  .icon-btn svg{width:15px;height:15px}
+  .icon-btn:hover{color:var(--color-accent);border-color:var(--color-accent)}
+  .hashwrap{display:flex;flex-direction:column;gap:.6rem;align-items:flex-start}
+
+  .grid{display:grid;gap:var(--space-2);grid-template-columns:1fr}
+  .feature{display:flex;gap:.85rem;align-items:flex-start}
+  .feature .ficon{
+    width:34px;height:34px;flex:0 0 34px;border-radius:8px;display:grid;place-items:center;
+    background:var(--color-primary);color:var(--color-accent);
+  }
+  .feature .ficon svg{width:17px;height:17px}
+  .feature h3{font-family:var(--font-heading);font-size:.95rem;margin:0 0 .2rem;font-weight:700}
+  .feature p{margin:0;font-size:.88rem;color:var(--color-muted-fg)}
+  .codelab{font-family:var(--font-heading);font-size:.82rem;color:var(--color-fg);background:var(--color-bg);border:1px solid var(--color-border);border-radius:6px;padding:.1rem .4rem}
+
+  .reqs{display:flex;flex-wrap:wrap;gap:.5rem}
+  .chip{
+    font-family:var(--font-heading);font-size:.78rem;color:var(--color-fg);
+    border:1px solid var(--color-border);border-radius:999px;padding:.35rem .8rem;background:var(--color-card);
+  }
+  .chip.ok{color:var(--color-accent);border-color:rgba(34,197,94,.35)}
+
+  .links{display:flex;flex-wrap:wrap;gap:.5rem .75rem;margin-top:var(--space-3)}
+  .link{
+    display:inline-flex;align-items:center;gap:.4rem;font-size:.88rem;
+    color:var(--color-fg);text-decoration:none;border-bottom:1px solid var(--color-border);
+    padding:2px 0;min-height:32px;transition:color .18s ease,border-color .18s ease;
+  }
+  .link:hover{color:var(--color-accent);border-color:var(--color-accent)}
+  .link svg{width:15px;height:15px}
+
+  footer{border-top:1px solid var(--color-border);margin-top:var(--space-4);padding:var(--space-4) 0 var(--space-6);color:var(--color-muted-fg);font-size:.82rem}
+  footer p{margin:.3rem 0}
+  .status{font-family:var(--font-heading);font-size:.76rem;color:var(--color-muted-fg)}
+
+  @media (min-width:640px){
+    .grid{grid-template-columns:repeat(3,1fr);gap:var(--space-3)}
+    .row dd,.row .v{text-align:left}
+  }
+  @media (max-width:520px){
+    .cta{flex-direction:column}
+    .btn{width:100%}
+    .wrap{padding:0 var(--space-2)}
+    .brand-sub{display:none}
+    .row .k{width:100%}
+    .row .v{text-align:left}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+    .btn:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </span>
+      <div>
+        <p class="brand-name">GhostLock Vivo</p>
+        <p class="brand-sub">vivo / iQOO 适配版</p>
+      </div>
+      <span class="tag"><span class="dot" aria-hidden="true"></span>pre-release</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <div class="hero">
+      <p class="eyebrow">GhostLock App · CVE-2026-43499 · CVE-2026-98260</p>
+      <h1>GhostLock Vivo</h1>
+      <p class="lede">
+        面向 vivo / iQOO 设备的 GhostLock 适配版：通过内核漏洞利用获取临时 root 并加载 KernelSU 系管理器，
+        内置 <strong>vr.ko 反检测中和</strong>、<strong>vendor_boot 偏移探测</strong>与 <strong>TimerRoot</strong> 利用链。
+      </p>
+
+      <div class="cta">
+        <a class="btn btn-primary" id="dl-direct"
+           href="https://github.com/masgzy/ghostlock-vivo/releases/download/pre-release/GhostlockVivo-release.apk"
+           target="_blank" rel="noopener noreferrer" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          直接下载 APK
+        </a>
+        <a class="btn btn-ghost" id="dl-proxy"
+           href="https://v6.gh-proxy.org/https://github.com/masgzy/ghostlock-vivo/releases/download/pre-release/GhostlockVivo-release.apk"
+           target="_blank" rel="noopener noreferrer" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M3 12h18"></path>
+            <path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18z"></path>
+          </svg>
+          代理下载
+        </a>
+      </div>
+
+      <div class="meta">
+        <span>版本 <b id="m-version">v1.2 (638)</b></span>
+        <span class="sep" aria-hidden="true"></span>
+        <span>大小 <b id="m-size">3.03 MiB</b></span>
+        <span class="sep" aria-hidden="true"></span>
+        <span>发布于 <b id="m-date">2026-11-21</b></span>
+        <span class="sep" aria-hidden="true"></span>
+        <span>通道 <b>pre-release</b></span>
+      </div>
+    </div>
+
+    <div class="notice" role="note" aria-label="风险提示">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path>
+        <line x1="12" y1="9" x2="12" y2="13"></line>
+        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+      </svg>
+      <p><strong>内核利用工具，仅可在你拥有的设备上使用。</strong>操作失败可能导致内核崩溃或数据丢失，重启是唯一的干净回退方式。</p>
+    </div>
+
+    <section aria-labelledby="h-release">
+      <h2 id="h-release">发布信息</h2>
+      <div class="card">
+        <dl class="rows">
+          <div class="row"><dt>发布通道</dt><dd>pre-release</dd></div>
+          <div class="row"><dt>版本号</dt><dd id="r-version">v1.2 (638)</dd></div>
+          <div class="row"><dt>构建提交</dt><dd><a class="link" href="https://github.com/masgzy/ghostlock-vivo/commit/d9b49c3e7dd4306f12014d9ade06bd348ae5cac9" target="_blank" rel="noopener noreferrer">d9b49c3</a></dd></div>
+          <div class="row"><dt>文件名</dt><dd>GhostlockVivo-release.apk</dd></div>
+          <div class="row"><dt>文件大小</dt><dd id="r-size">3,175,438 字节</dd></div>
+          <div class="row">
+            <dt>SHA-256</dt>
+            <dd class="hashwrap">
+              <span class="hash" id="r-sha">59d005ae444be431a344253b5f47589f8b0c5cb2bc7ded5fbec3e07fe9ff3188</span>
+              <button class="icon-btn" id="copy-sha" type="button" aria-label="复制 SHA-256 校验和">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span id="copy-label">复制</span>
+              </button>
+            </dd>
+          </div>
+        </dl>
+      </div>
+      <p class="status" id="live-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section aria-labelledby="h-feature">
+      <h2 id="h-feature">核心能力</h2>
+      <div class="grid">
+        <div class="card feature">
+          <span class="ficon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2 4 6v6c0 5 3.4 8.9 8 10 4.6-1.1 8-5 8-10V6z"></path>
+            </svg>
+          </span>
+          <div>
+            <h3>双漏洞利用链</h3>
+            <p>主界面可选 <span class="codelab">CVE-2026-43499</span> 原生 PI-futex 竞争管线，或 <span class="codelab">CVE-2026-98260</span> POSIX timer UAF 链。</p>
+          </div>
+        </div>
+        <div class="card feature">
+          <span class="ficon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-3.5-3.5"></path>
+            </svg>
+          </span>
+          <div>
+            <h3>vr.ko 反检测中和</h3>
+            <p>解除 <span class="codelab">__tracepoint_sys_exit</span> 全局探针并清除每任务标签，标签偏移从 <span class="codelab">vendor_boot.img</span> 实时探测。</p>
+          </div>
+        </div>
+        <div class="card feature">
+          <span class="ficon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 6h16M4 12h10M4 18h6"></path>
+            </svg>
+          </span>
+          <div>
+            <h3>ic-syms 符号表解析</h3>
+            <p>从 boot.img / OTA ZIP / URL 生成 66 符号表，配置驱动的 <span class="codelab">libtimerroot.so</span> 随 APK 附带。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-req">
+      <h2 id="h-req">运行要求</h2>
+      <div class="reqs">
+        <span class="chip ok">Android 12+</span>
+        <span class="chip ok">arm64-v8a</span>
+        <span class="chip">内核需匹配 uname -r</span>
+        <span class="chip">Shizuku（TimerRoot 链需要）</span>
+        <span class="chip">KernelSU 系管理器</span>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-links">
+      <h2 id="h-links">相关链接</h2>
+      <div class="links">
+        <a class="link" href="https://github.com/masgzy/ghostlock-vivo" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.2-1.5 6.2-6.7A5.2 5.2 0 0 0 19.9 4 4.9 4.9 0 0 0 19.6.5S18.4.1 15 1.8a13.4 13.4 0 0 0-6 0C5.6.1 4.4.5 4.4.5A4.9 4.9 0 0 0 4.1 4a5.2 5.2 0 0 0-1.4 3.6c0 5.2 3.2 6.4 6.2 6.7a3.4 3.4 0 0 0-.9 2.6V22"></path>
+          </svg>
+          源码仓库 masgzy/ghostlock-vivo
+        </a>
+        <a class="link" href="https://github.com/masgzy/ghostlock-vivo/releases/tag/pre-release" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 3v4a1 1 0 0 0 1 1h4"></path>
+            <path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"></path>
+          </svg>
+          Release 页面
+        </a>
+        <a class="link" href="https://github.com/masgzy/ghostlock-vivo/blob/main/docs/kernel_profiles/SUPPORTED_DEVICES_ZH.md" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 4h10l6 6v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"></path>
+            <path d="M14 4v6h6"></path>
+          </svg>
+          支持设备列表
+        </a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>GhostLock Vivo 是 masgzy/ghostlock-vivo 的 vivo / iQOO 适配 fork，采用 GPL-3.0 许可。</p>
+    <p>本页仅提供官方 release 资源的下载入口，与上游项目无官方关联。</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var API = 'https://api.github.com/repos/masgzy/ghostlock-vivo/releases?per_page=10';
+  var APK = 'GhostlockVivo-release.apk';
+  var status = document.getElementById('live-status');
+
+  function setText(id, v) { var el = document.getElementById(id); if (el && v) el.textContent = v; }
+  function fmtSize(bytes) {
+    if (!bytes && bytes !== 0) return '';
+    var mib = bytes / 1048576;
+    return mib >= 1 ? mib.toFixed(2) + ' MiB' : Math.round(bytes / 1024) + ' KiB';
+  }
+  function fmtDate(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d)) return '';
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  // 复制 SHA-256
+  var copyBtn = document.getElementById('copy-sha');
+  var copyLabel = document.getElementById('copy-label');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var text = document.getElementById('r-sha').textContent.trim();
+      var done = function () { copyLabel.textContent = '已复制'; setTimeout(function () { copyLabel.textContent = '复制'; }, 1800); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () {});
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'absolute'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    });
+  }
+
+  // 实时拉取最新 pre-release 元信息（失败时保持页面上的静态值）
+  if (!window.fetch) return;
+  fetch(API, { headers: { 'Accept': 'application/vnd.github+json' } })
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function (releases) {
+      if (!releases || !releases.length) return;
+      var rel = releases.filter(function (r) { return r.prerelease && r.tag_name === 'pre-release'; })[0] || releases[0];
+      if (!rel) return;
+      var asset = (rel.assets || []).filter(function (a) { return a.name === APK; })[0];
+      var body = rel.body || '';
+      var m = body.match(/Version[^\n]*?`([^`]+)`(?:\s*\(`?([^`)\s]+)`?\))?/);
+      var version = m ? (m[2] ? m[1] + ' (' + m[2] + ')' : m[1]) : (rel.name || rel.tag_name);
+      var date = fmtDate(rel.published_at || rel.created_at);
+
+      setText('m-version', version);
+      setText('r-version', version);
+      setText('m-date', date);
+      if (asset) {
+        setText('m-size', fmtSize(asset.size));
+        setText('r-size', asset.size.toLocaleString('en-US') + ' 字节');
+        if (asset.browser_download_url) {
+          var d = document.getElementById('dl-direct');
+          var p = document.getElementById('dl-proxy');
+          if (d) d.href = asset.browser_download_url;
+          if (p) p.href = 'https://v6.gh-proxy.org/' + asset.browser_download_url;
+        }
+      }
+      status.textContent = '已同步 GitHub 最新 pre-release：' + version + (date ? ' · ' + date : '');
+    })
+    .catch(function () {
+      status.textContent = '未能实时同步 release 信息，以下为最近一次 pre-release 数据。';
+    });
+})();
+</script>
+</body>
+</html>
